@@ -43,6 +43,7 @@ export interface WorkItem {
   tags: string[];
   accent: 'aqua' | 'emerald';
   image: string;
+  imageAlt: Text; // describe what the image shows; leave both empty for a purely decorative image
   imageFit: 'cover' | 'contain';
   repoUrl: string;
   demoUrl: string; // empty = no demo button
@@ -72,7 +73,11 @@ export const WORKS_DATA: WorkItem[] = [
     },
     tags: ['Python', 'LightGBM', 'FastAPI', 'MLflow', 'GitHub Actions'],
     accent: 'aqua',
-    image: '/images/shap_importancia.png',
+    image: '/images/baf_SHAP.png',
+    imageAlt: {
+      en: 'SHAP summary plot: impact of each feature on the fraud score',
+      es: 'Gráfico SHAP: impacto de cada variable en el puntaje de fraude',
+    },
     imageFit: 'contain',
     repoUrl: 'https://github.com/MayYTa/baf-fraud-prediction',
     demoUrl: '',
@@ -100,11 +105,14 @@ export const WORKS_DATA: WorkItem[] = [
     },
     tags: ['Python', 'multilingual-e5', 'Ollama', 'qwen3.5:9b', 'MLflow'],
     accent: 'emerald',
-    image: '/images/raindrops.jpg',
+    image: '/images/rag_demo.webp',
+    imageAlt: {
+      en: 'Demo: the system answers a question about backup copies and cites article 51 of the regulation',
+      es: 'Demo: el sistema responde una pregunta sobre copias de respaldo y cita el artículo 51 del reglamento',
+    },
     imageFit: 'cover',
     repoUrl: 'https://github.com/MayYTa/rag-model-private_data_protection',
-    // After copying demo.html into public/, change this to '/demo.html'
-    demoUrl: '',
+    demoUrl: '/rag-demo.html',
   },
 ];
 

@@ -51,13 +51,30 @@ export function AboutSection({ lang }: { lang: Lang }) {
             </div>
           </div>
 
-          <div className="flex flex-col gap-5 lg:col-span-5">
-            <div className="aero-window rounded-2xl p-3">
-              <img src="/images/street.jpg" alt="" className="h-60 w-full rounded-xl object-cover sm:h-64" />
-              <p className="mt-3 flex items-center gap-1.5 px-1 text-sm font-semibold">
-                <MapPin className="h-3.5 w-3.5 text-[#38d9e8]" />
-                {es ? 'Lima, Perú' : 'Lima, Peru'}
-              </p>
+          {/* On mobile this wrapper dissolves so the profile card can go first, above the headline */}
+          <div className="contents lg:col-span-5 lg:flex lg:flex-col lg:gap-5">
+            <div className="aero-window order-first rounded-2xl p-3 lg:order-none">
+              <img
+                src="/images/lima_capital.jpg"
+                alt={es ? 'Costa Verde de Miraflores, Lima' : 'Miraflores coastline, Lima'}
+                className="h-44 w-full rounded-xl object-cover sm:h-52"
+              />
+              <div className="flex items-end gap-4 px-2">
+                <img
+                  src="/images/avatar.jpg"
+                  alt={PROFILE.name}
+                  width={96}
+                  height={96}
+                  className="-mt-12 h-24 w-24 shrink-0 rounded-full border-4 border-[#0a222d] object-cover shadow-lg ring-2 ring-[#38d9e8]/60"
+                />
+                <div className="min-w-0 pb-1">
+                  <p className="truncate text-base font-bold text-[#f2fbfd]">{PROFILE.name}</p>
+                  <p className="flex items-center gap-1.5 text-sm font-semibold">
+                    <MapPin className="h-3.5 w-3.5 text-[#38d9e8]" />
+                    {es ? 'Lima, Perú' : 'Lima, Peru'}
+                  </p>
+                </div>
+              </div>
             </div>
             <MediaPlayerWidget lang={lang} />
           </div>

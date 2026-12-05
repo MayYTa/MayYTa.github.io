@@ -12,7 +12,10 @@ const SECTIONS: SectionId[] = CERTIFICATIONS.length
   : ['about', 'works', 'contact'];
 
 export default function App() {
-  const [lang, setLang] = useState<Lang>('en');
+  // ?lang=es keeps the language when coming back from the RAG demo
+  const [lang, setLang] = useState<Lang>(() =>
+    new URLSearchParams(window.location.search).get('lang') === 'es' ? 'es' : 'en'
+  );
   const [activeSection, setActiveSection] = useState<SectionId>('about');
   const [fontLights, setFontLights] = useState(true);
 

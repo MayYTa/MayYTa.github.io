@@ -18,11 +18,28 @@ export function WorksSection({ lang }: { lang: Lang }) {
         <div className="mt-8 grid grid-cols-1 gap-7 md:grid-cols-2">
           {WORKS_DATA.map((work) => (
             <article key={work.id} className="aero-window flex flex-col rounded-2xl p-4 sm:p-5">
-              <img
-                src={work.image}
-                alt={work.imageFit === 'contain' ? (es ? 'Importancia de variables según SHAP' : 'SHAP feature importance') : ''}
-                className={`h-56 w-full rounded-xl ${work.imageFit === 'contain' ? 'bg-white object-contain p-1' : 'object-cover'}`}
-              />
+              {work.imageFit === 'contain' ? (
+                // Charts open full size, since they are hard to read inside the card
+                <a
+                  href={work.image}
+                  target="_blank"
+                  rel="noreferrer"
+                  title={es ? 'Ver en tamaño completo' : 'View full size'}
+                  className="block cursor-zoom-in rounded-xl bg-white"
+                >
+                  <img src={work.image} alt={work.imageAlt[lang]} className="h-72 w-full object-contain p-1" />
+                </a>
+              ) : work.demoUrl ? (
+                <a href={`${work.demoUrl}?lang=${lang}`} className="block overflow-hidden rounded-xl">
+                  <img
+                    src={work.image}
+                    alt={work.imageAlt[lang]}
+                    className="h-72 w-full object-cover object-top transition-transform duration-300 hover:scale-[1.02]"
+                  />
+                </a>
+              ) : (
+                <img src={work.image} alt={work.imageAlt[lang]} className="h-72 w-full rounded-xl object-cover" />
+              )}
               <h3 className="mt-4 text-lg font-bold">{work.title[lang]}</h3>
               <p className={`text-sm font-semibold ${ACCENT[work.accent]}`}>{work.subtitle[lang]}</p>
               <p className="mt-2.5 text-[14.5px] leading-relaxed">{work.description[lang]}</p>
@@ -46,9 +63,9 @@ export function WorksSection({ lang }: { lang: Lang }) {
                     {es ? 'Código' : 'Source code'}
                   </a>
                   {work.demoUrl && (
-                    <a href={work.demoUrl} className="aero-gel-primary inline-flex items-center gap-2 rounded-full px-4 py-2 text-xs">
+                    <a href={`${work.demoUrl}?lang=${lang}`} className="aero-gel-primary inline-flex items-center gap-2 rounded-full px-4 py-2 text-xs">
                       <ExternalLink className="h-4 w-4" />
-                      {es ? 'Demo' : 'Demo (in Spanish)'}
+                      {es ? 'Ver demo' : 'View demo'}
                     </a>
                   )}
                 </div>

@@ -3,19 +3,6 @@
 
 @theme {
   --font-sans: 'Segoe UI', 'Plus Jakarta Sans', 'Lucida Grande', -apple-system, BlinkMacSystemFont, sans-serif;
-
-  /* 2008 Frutiger Nocto — Rainy Midnight Teal, Aqua, Emerald & Streetlight Amber */
-  --color-nocto-bg: #06141b;
-  --color-nocto-deep: #040e13;
-  --color-nocto-panel: #0a222d;
-  --color-nocto-aqua: #38d9e8;
-  --color-nocto-emerald: #2dd4a0;
-  --color-nocto-amber: #f5a623;
-
-  /* High-Readability Cool Mist Typography */
-  --color-nocto-heading: #f2fbfd;
-  --color-nocto-body: #d7eef2;
-  --color-nocto-muted: #97c2cc;
 }
 
 @layer base {
@@ -50,7 +37,6 @@
    Font Illumination System (Controlled by the Navbar "Lights" Button)
    ========================================================================== */
 .aero-text-shadow,
-.aero-label-shadow,
 h1,
 h2,
 h3,
@@ -68,8 +54,7 @@ label {
     filter 300ms ease;
 }
 
-.font-calm .aero-text-shadow,
-.font-calm .aero-label-shadow {
+.font-calm .aero-text-shadow {
   text-shadow: none;
 }
 
@@ -84,8 +69,7 @@ label {
     0 1px 3px rgba(0, 0, 0, 0.65);
 }
 
-.font-illuminated h3,
-.font-illuminated .aero-label-shadow {
+.font-illuminated h3 {
   color: #f4fdff;
   text-shadow:
     0 0 10px rgba(103, 243, 255, 0.42),

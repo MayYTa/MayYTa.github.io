@@ -22,12 +22,7 @@ export function MediaPlayerWidget({ lang }: { lang: Lang }) {
     else audio.current.pause();
   }, [playing, index]);
 
-  // Without tracks the player is hidden on the published site
-  if (!track) {
-    return import.meta.env.DEV ? (
-      <div className="aero-window rounded-2xl p-4 text-sm">Music player: add your tracks to TRACKS (only visible on your computer).</div>
-    ) : null;
-  }
+  if (!track) return null;
 
   const go = (step: number) => {
     setIndex((i) => (i + step + TRACKS.length) % TRACKS.length);
