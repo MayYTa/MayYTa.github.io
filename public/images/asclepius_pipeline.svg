@@ -1,0 +1,67 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 440" font-family="Segoe UI, -apple-system, Helvetica, Arial, sans-serif">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#3b6b78"/>
+    </marker>
+  </defs>
+  <rect width="800" height="440" fill="#ffffff"/>
+
+  <text x="400" y="40" text-anchor="middle" font-size="20" font-weight="700" fill="#0f3a45">Asclepius RAG · request pipeline</text>
+
+  <!-- main row -->
+  <g font-size="13" fill="#0f3a45" text-anchor="middle">
+    <rect x="10" y="110" width="136" height="88" rx="12" fill="#eef6f8" stroke="#3b6b78" stroke-width="1.5"/>
+    <text x="78" y="148" font-weight="700">Patient question</text>
+    <text x="78" y="168" font-size="12" fill="#3b6b78">+ recovery phase</text>
+
+    <rect x="171" y="110" width="136" height="88" rx="12" fill="#fff4e5" stroke="#c77700" stroke-width="1.5"/>
+    <text x="239" y="140" font-weight="700">Safety gate</text>
+    <text x="239" y="160" font-size="12" fill="#7a4a00">regex rules</text>
+    <text x="239" y="177" font-size="12" fill="#7a4a00">+ LLM classifier</text>
+
+    <rect x="332" y="110" width="136" height="88" rx="12" fill="#e6f7fb" stroke="#0e9fb3" stroke-width="1.5"/>
+    <text x="400" y="140" font-weight="700">Hybrid retrieval</text>
+    <text x="400" y="160" font-size="12" fill="#0b6878">BM25 + bge-m3</text>
+    <text x="400" y="177" font-size="12" fill="#0b6878">fused with RRF</text>
+
+    <rect x="493" y="110" width="136" height="88" rx="12" fill="#e9f8f1" stroke="#1f9d6b" stroke-width="1.5"/>
+    <text x="561" y="140" font-weight="700">Generation</text>
+    <text x="561" y="160" font-size="12" fill="#136b48">qwen3.5:9b, Ollama</text>
+    <text x="561" y="177" font-size="12" fill="#136b48">prompt v2</text>
+
+    <rect x="654" y="110" width="136" height="88" rx="12" fill="#eef6f8" stroke="#3b6b78" stroke-width="1.5"/>
+    <text x="722" y="148" font-weight="700">Cited answer</text>
+    <text x="722" y="168" font-size="12" fill="#3b6b78">FastAPI /ask</text>
+  </g>
+
+  <g stroke="#3b6b78" stroke-width="1.8" fill="none" marker-end="url(#arrow)">
+    <line x1="146" y1="154" x2="169" y2="154"/>
+    <line x1="307" y1="154" x2="330" y2="154"/>
+    <line x1="468" y1="154" x2="491" y2="154"/>
+    <line x1="629" y1="154" x2="652" y2="154"/>
+    <!-- gate escalation branch -->
+    <line x1="239" y1="198" x2="239" y2="256"/>
+    <!-- knowledge base into retrieval -->
+    <line x1="400" y1="256" x2="400" y2="200"/>
+  </g>
+
+  <!-- branch boxes -->
+  <g font-size="12" text-anchor="middle">
+    <rect x="150" y="258" width="178" height="62" rx="10" fill="#fff4e5" stroke="#c77700" stroke-width="1.2" stroke-dasharray="5 3"/>
+    <text x="239" y="282" font-weight="700" fill="#7a4a00">urgent / medication</text>
+    <text x="239" y="300" fill="#7a4a00">fixed escalation, no LLM</text>
+
+    <rect x="342" y="258" width="200" height="62" rx="10" fill="#e6f7fb" stroke="#0e9fb3" stroke-width="1.2"/>
+    <text x="442" y="282" font-weight="700" fill="#0b6878">ChromaDB</text>
+    <text x="442" y="300" fill="#0b6878">220 guideline chunks · 1,709 foods</text>
+  </g>
+
+  <!-- results strip -->
+  <g font-size="13" text-anchor="middle" fill="#0f3a45">
+    <line x1="40" y1="352" x2="760" y2="352" stroke="#cfe3e8" stroke-width="1"/>
+    <text x="400" y="374" font-size="12" fill="#3b6b78">Held-out test set</text>
+    <text x="140" y="404"><tspan font-weight="700">99%</tspan> safety decisions</text>
+    <text x="400" y="404"><tspan font-weight="700">26% → 52%</tspan> fully supported answers</text>
+    <text x="660" y="404"><tspan font-weight="700">75%</tspan> right source retrieved</text>
+  </g>
+</svg>

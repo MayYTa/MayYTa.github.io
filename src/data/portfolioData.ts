@@ -51,6 +51,44 @@ export interface WorkItem {
 
 export const WORKS_DATA: WorkItem[] = [
   {
+    id: 'asclepius',
+    title: { en: 'Asclepius: clinical nutrition RAG', es: 'Asclepius: RAG de nutrición clínica' },
+    subtitle: {
+      en: 'Assistant for post-bariatric surgery patients in Peru',
+      es: 'Asistente para pacientes post cirugía bariátrica en Perú',
+    },
+    description: {
+      en: 'Answers nutrition questions from IFSO, MINSA, EsSalud and CENAN guidelines, and blocks medication requests and escalates urgent symptoms. A rebuild of the RAG component I built for a team MVP, running locally with Ollama and served with FastAPI and Docker. Not a medical device.',
+      es: 'Responde preguntas de nutrición a partir de guías de IFSO, MINSA, EsSalud y CENAN, bloquea pedidos de medicamentos y deriva síntomas urgentes. Reconstrucción del componente RAG que hice para un MVP en equipo, en local con Ollama y servido con FastAPI y Docker. No es un dispositivo médico.',
+    },
+    metrics: {
+      en: 'Held-out: safety gate 99% · supported answers 26% → 52%',
+      es: 'Prueba: filtro de seguridad 99% · respuestas sustentadas 26% → 52%',
+    },
+    highlights: {
+      en: [
+        'Keyword rules caught 0 of 11 unseen urgent and medication messages; adding an LLM classifier caught all 11 without blocking look-alike questions.',
+        'An LLM judge (κ 0.66 against hand labels) found about half the answers had an unsupported claim; a new prompt doubled fully supported answers (p = 0.002).',
+        'Hybrid BM25 + bge-m3 retrieval finds the right source for 75% of patient-style questions, against 59% for BM25 alone.',
+      ],
+      es: [
+        'Las reglas por palabras clave detectaron 0 de 11 mensajes urgentes o de medicamentos nuevos; con un clasificador LLM se detectaron los 11 sin bloquear preguntas parecidas.',
+        'Un juez LLM (κ 0.66 frente a etiquetas manuales) halló que cerca de la mitad de respuestas tenía una afirmación sin sustento; un nuevo prompt duplicó las respuestas sustentadas (p = 0.002).',
+        'La recuperación híbrida BM25 + bge-m3 encuentra la fuente correcta en el 75% de preguntas de pacientes, frente a 59% con solo BM25.',
+      ],
+    },
+    tags: ['Python', 'Ollama', 'qwen3.5:9b', 'bge-m3', 'ChromaDB', 'FastAPI', 'Docker'],
+    accent: 'aqua',
+    image: '/images/asclepius_pipeline.svg',
+    imageAlt: {
+      en: 'Pipeline: patient question, safety gate, hybrid retrieval over ChromaDB, generation with qwen3.5:9b, cited answer',
+      es: 'Flujo: pregunta del paciente, filtro de seguridad, recuperación híbrida sobre ChromaDB, generación con qwen3.5:9b, respuesta citada',
+    },
+    imageFit: 'contain',
+    repoUrl: 'https://github.com/MayYTa/asclepius_rag_training',
+    demoUrl: '',
+  },
+  {
     id: 'baf',
     title: { en: 'Bank account fraud detection', es: 'Detección de fraude bancario' },
     subtitle: { en: 'LightGBM on the BAF dataset (synthetic)', es: 'LightGBM sobre el dataset BAF (sintético)' },
